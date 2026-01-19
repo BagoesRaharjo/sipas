@@ -8,56 +8,47 @@ class Login extends CI_Controller {
 		$this->load->model(['Mod_login','Mod_helper']);
 	}
 
-
 	// Memanggil Halaman Login
 	public function index()
 	{
 		$data = array(
-			'title' => "Halaman Login Admin Guru dan Komite",
+			'title' => "Login - SIPAS",
 		);
 
 		$this->load->view('users/login', $data);
 	}
 
-
 	// Proses Login
 	public function signin()
 	{
-		 $username   = $this->input->post('username');
-         $password   = $this->input->post('password');
-         $level      = $this->input->post('level');
+		$username   = $this->input->post('username');
+		$password   = $this->input->post('password');
+		$level      = $this->input->post('level');
 
-         $mysession = $this->Mod_login->check($username, $password, $level);
-         if(!empty($mysession)){
-         	$session = array(
-               'user_id'       => $row->id,
-					'username'		=> $mysession['username'],
-         		'full_name' => $mysession['full_name'],
-         		'level' => $mysession['level'],
-         		'status' => "login"
-         	);
+		$mysession = $this->Mod_login->check($username, $password, $level);
+		if(!empty($mysession)){
+			$session = array(
+				'username'	=> $mysession['username'],
+				'full_name' => $mysession['full_name'],
+				'level' => $mysession['level'],
+				'status' => "login"
+			);
 
-         	$this->session->set_userdata($session);
+			$this->session->set_userdata($session);
 
-         	if($mysession['level'] == 'Admin'){
-         		redirect('admin/Dashboard'); die();
-         	}elseif($mysession['level'] == 'Guru'){
-         		redirect('guru/Dashboard'); die();
-         	}elseif($mysession['level'] == 'Komite'){
-                redirect('komite/Dashboard'); die();
-            }
-         }
-        else{
-            $this->session->set_flashdata('message', 'Login Gagal Ulangi Kembali'); // Buat session flashdata
-        	redirect('Login');
-        }
+			// Semua user redirect ke dashboard yang sama
+			redirect('admin/Dashboard');
+		}
+		else{
+			$this->session->set_flashdata('message', 'Login Gagal! Username atau Password salah.');
+			redirect('Login');
+		}
 	}
 
-        public function logout() {
-        $this->session->sess_destroy();
-        redirect('Login');
-    }
-
+	public function logout() {
+		$this->session->sess_destroy();
+		redirect('Login');
+	}
 }
 
 /* End of file Login.php */
