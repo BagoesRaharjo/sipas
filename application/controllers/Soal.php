@@ -14,6 +14,7 @@ class Soal extends CI_Controller {
 			'title' => "E-Arsip",
 			'soal' => $this->Mod_soal->read(),
 			'pelajaran' => $this->Mod_helper->pelajaran(),
+			'disposisi' => $this->Mod_helper->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -29,6 +30,7 @@ class Soal extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'detail' => $this->Mod_soal->detail($id)->row_array(),
+			'disposisi' => $this->Mod_helper->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -45,11 +47,13 @@ class Soal extends CI_Controller {
 			$kode_mapel		= $this->input->post('kode_mapel');
 			$kelas		 	= $this->input->post('kelas');
 			$kode		 	= $this->input->post('kode');
+			$jurusan		= $this->input->post('jurusan');
 			$semester 		= $this->input->post('semester');
 			$kurikulum 		= $this->input->post('kurikulum');
 			$tahun_ajaran 	= $this->input->post('tahun_ajaran');
 			$guru			= $this->input->post('guru');
 			$jenis 			= $this->input->post('jenis');
+			$disposisi 		= $this->input->post('disposisi');
 			$berkas 		= $_FILES['berkas']['name'];
 
 			$config['upload_path'] 		= './media/soal/';
@@ -73,12 +77,14 @@ class Soal extends CI_Controller {
 				'kode_mapel'	=> $kode_mapel,
 				'kelas' 		=> $kelas,
 				'kode'			=> $kode,
+				'jurusan'		=> $jurusan,
 				'semester' 		=> $semester,
 				'kurikulum' 	=> $kurikulum,
 				'tahun_ajaran'	=> $tahun_ajaran,
 				'guru' 			=> $guru,
 				'jenis'			=> $jenis,
-				'berkas'		=> $berkas
+				'berkas'		=> $berkas,
+				'disposisi'		=> $disposisi
 			);
 
 			$this->Mod_soal->add($data);
@@ -94,11 +100,13 @@ class Soal extends CI_Controller {
 			$kode_mapel		= $this->input->post('kode_mapel');
 			$kelas		 	= $this->input->post('kelas');
 			$kode		 	= $this->input->post('kode');
+			$jurusan		= $this->input->post('jurusan');
 			$semester 		= $this->input->post('semester');
 			$kurikulum 		= $this->input->post('kurikulum');
 			$tahun_ajaran 	= $this->input->post('tahun_ajaran');
 			$guru			= $this->input->post('guru');
 			$jenis 			= $this->input->post('jenis');
+			$disposisi 		= $this->input->post('disposisi');
 			$berkas 		= $this->input->post('berkas');
 
 			$data = array(
@@ -107,12 +115,14 @@ class Soal extends CI_Controller {
 				'kode_mapel'	=> $kode_mapel,
 				'kelas' 		=> $kelas,
 				'kode'			=> $kode,
+				'jurusan'		=> $jurusan,
 				'semester' 		=> $semester,
 				'kurikulum' 	=> $kurikulum,
 				'tahun_ajaran'	=> $tahun_ajaran,
 				'guru' 			=> $guru,
 				'jenis'			=> $jenis,
-				'berkas'		=> $berkas
+				'berkas'		=> $berkas,
+				'disposisi'		=> $disposisi
 			);
 
 			$this->db->where('id', $id);

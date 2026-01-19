@@ -29,9 +29,9 @@
 				        		</div>
 				        	</div>
 							<div class="form-group">
-				        		<label for="pengirim" class="control-label col-md-3 text-right">Tujuan :</label>
+				        		<label for="tertuju" class="control-label col-md-3 text-right">Tujuan :</label>
 				        		<div class="col-md-8">
-				        			<input type="text" class="form-control" name="tujuan" id="tujuan" value="<?php echo $view['tujuan'] ?>" autocomplete="off" required>
+				        			<input type="text" class="form-control" name="tertuju" id="tertuju" value="<?php echo $view['tertuju'] ?>" autocomplete="off" required>
 				        		</div>
 				        	</div>
 				        	<div class="form-group">

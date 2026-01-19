@@ -9,13 +9,15 @@ class Mod_surat extends CI_Model {
 	}
 
 	public function update_inbox($data){
-		$this->db->update('surat_masuk', $data);
+		$this->db->update('surat_keluar', $data);
 		return true;
 	}
 
+	// Untuk Admin - Surat Masuk = surat yang ditujukan ke Admin
 	public function read_inbox(){
 		$inbox = $this->db->order_by('id', 'DESC');
-		$inbox = $this->db->get('surat_masuk');
+		$inbox = $this->db->where_in('tertuju', ['Admin']);
+		$inbox = $this->db->get('surat_keluar');
 		return $inbox->result();
 	}
 
@@ -48,10 +50,10 @@ class Mod_surat extends CI_Model {
 
 	public function read_inbox_guru($username){
 		$inbox = $this->db->order_by('id', 'DESC');
-		$inbox = $this->db->where_in('tujuan', ['Guru',$username]);
+		$inbox = $this->db->where_in('tertuju', ['Guru',$username]);
 		$inbox = $this->db->where('is_approved', 1);
 		//$inbox = $this->db->or_where('pengirim', $username);
-		$inbox = $this->db->get('surat_masuk');
+		$inbox = $this->db->get('surat_keluar');
 		return $inbox->result();
 	}
 
@@ -65,11 +67,11 @@ class Mod_surat extends CI_Model {
 	}
 
 	public function view($id){
-		return $this->db->get_where('surat_masuk', array('id' => $id));
+		return $this->db->get_where('surat_keluar', array('id' => $id));
 	}
 
 	public function delete_inbox($id){
-		return $this->db->delete('surat_masuk', array('id' => $id));
+		return $this->db->delete('surat_keluar', array('id' => $id));
 	}
 
 	// Model untuk surat keluar
@@ -84,8 +86,12 @@ class Mod_surat extends CI_Model {
 		return true;
 	}
 
+	// Untuk Admin - Surat Keluar = surat yang dikirim oleh Admin
 	public function read_send(){
+		$ci =& get_instance();
+		$username = $ci->session->userdata('username');
 		$send = $this->db->order_by('id', 'DESC');
+		$send = $this->db->where('pengirim', $username);
 		$send = $this->db->get('surat_keluar');
 		return $send->result();
 	}
@@ -114,11 +120,10 @@ class Mod_surat extends CI_Model {
 		return $send->result();
 	}
 
+	// Untuk Guru - Surat Keluar = surat yang dikirim oleh Guru
 	public function read_send_guru($username){
 		$send = $this->db->order_by('id', 'DESC');
-		$send = $this->db->where_in('tertuju', ['Guru', $username]);
-		$inbox = $this->db->or_where('pengirim', $username);
-		//$send = $this->db->where('is_approved', 1);
+		$send = $this->db->where('pengirim', $username);
 		$send = $this->db->get('surat_keluar');
 		return $send->result();
 	}
@@ -142,34 +147,49 @@ class Mod_surat extends CI_Model {
 
 
 
+	// Count inbox untuk Admin (surat yang diterima Admin)
 	public function count_inbox()
 	{
-		$query = $this->db->query("SELECT * FROM surat_masuk");
-        $inbox = $query->num_rows();
-        return $inbox;
+		$this->db->where_in('tertuju', ['Admin']);
+		$query = $this->db->get('surat_keluar');
+        return $query->num_rows();
 	}
 
+	// Count send untuk Admin (surat yang dikirim oleh username yang login)
 	public function count_send()
 	{
-		$query = $this->db->query("SELECT * FROM surat_keluar");
-        $send = $query->num_rows();
-        return $send;
+		$ci =& get_instance();
+		$username = $ci->session->userdata('username');
+		$this->db->where('pengirim', $username);
+		$query = $this->db->get('surat_keluar');
+        return $query->num_rows();
+	}
+
+	// Count inbox untuk Guru
+	public function count_inbox_guru($username){
+		$this->db->where_in('tertuju', ['Guru', $username]);
+		$this->db->where('is_approved', 1);
+		$query = $this->db->get('surat_keluar');
+		return $query->num_rows();
+	}
+
+	// Count send untuk Guru
+	public function count_send_guru($username){
+		$this->db->where('pengirim', $username);
+		$query = $this->db->get('surat_keluar');
+		return $query->num_rows();
 	}
 
 	public function count_inbox_alumni($username){
-		$inbox = $this->db->order_by('id', 'DESC');
-		$inbox = $this->db->where('pengirim', $username);
-		$inbox = $this->db->or_where('tujuan', 'Alumni');
-		$inbox = $this->db->get('surat_masuk');
-		return $inbox->num_rows();
+		$this->db->where_in('tertuju', ['Alumni', $username]);
+		$query = $this->db->get('surat_keluar');
+		return $query->num_rows();
 	}
 
 	public function count_send_alumni($username){
-		$send = $this->db->order_by('id', 'DESC');
-		$send = $this->db->where('tertuju', 'Alumni');
-		$send = $this->db->where('tertuju', $username);
-		$send = $this->db->get('surat_keluar');
-		return $send->num_rows();
+		$this->db->where('pengirim', $username);
+		$query = $this->db->get('surat_keluar');
+		return $query->num_rows();
 	}
 
 }

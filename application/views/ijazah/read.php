@@ -34,9 +34,9 @@
                                         <td><?php echo $row->tempat_lahir ?> / <?php echo $row->tgl_lahir ?></td>
 										<td><?php echo $row->tahun_lulus ?></td>
                                         <td align="center">
-                                            <a href="<?php echo base_url('./media/ijazah/'. $row->berkas) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i> Ijazah</a>
+                                            <a href="<?php echo base_url('./media/ijazah/'. $row->berkas) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i> Ijazah</a>
 
-                                            <a href="<?php echo base_url('./media/ijazah/'. $row->skhun) ?>" title="Download" class="btn btn-sm btn-primary"><i class="fas fa-cloud-download-alt "></i> Skhun</a>
+                                            <a href="<?php echo base_url('./media/ijazah/'. $row->skhun) ?>" download title="Download" class="btn btn-sm btn-primary"><i class="fas fa-cloud-download-alt "></i> Skhun</a>
                                         </td>
 										<td width="15%" align="center">
 											<a href="<?php echo base_url('Ijazah/detail/'. $row->id) ?>" title="Update">

@@ -11,6 +11,18 @@
 						<div class="box-body">
 							<input type="hidden" name="id" value="<?php echo $detail['id'] ?>">
 				        	<div class="form-group">
+				        		<label for="jurusan" class="control-label col-md-3">Jurusan :</label>
+				        		<div class="col-md-7">
+				        			<select name="jurusan" id="jurusan" class="form-control" required>
+				        				<option value="<?php echo $detail['jurusan'] ?>"><?php echo $detail['jurusan'] ?></option>
+				                        <option value="IPA">IPA (Ilmu Pengetahuan Alam)</option>
+				                        <option value="IPS">IPS (Ilmu Pengetahuan Sosial)</option>
+				                        <option value="Bahasa">Bahasa</option>
+				                        <option value="Umum">Umum</option>
+				                    </select>
+				        		</div>
+				        	</div>
+				        	<div class="form-group">
 				        		<label for="kelas" class="control-label col-md-3">Kelas :</label>
 				        		<div class="col-md-3">
 				        			 <select name="kelas" id="kelas" class="form-control">

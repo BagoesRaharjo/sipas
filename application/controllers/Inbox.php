@@ -155,7 +155,7 @@ class Inbox extends CI_Controller {
 			$tanggal 	= $this->input->post('tanggal');
 			$nomor 		= $this->input->post('nomor');
 			$pengirim	= $this->input->post('pengirim');
-			$tujuan		= $this->input->post('tujuan');
+			$tertuju	= $this->input->post('tertuju');
 			$perihal 	= $this->input->post('perihal');
 			$berkas		= $this->input->post('berkas');
 			$disposisi 	= $this->input->post('disposisi');
@@ -167,7 +167,7 @@ class Inbox extends CI_Controller {
 				'tanggal' 	=> $tanggal,
 				'nomor' 		=> $nomor,
 				'pengirim' 	=> $pengirim,
-				'tujuan'		=> $tujuan,
+				'tertuju'		=> $tertuju,
 				'perihal' 	=> $perihal,
 				'berkas' 	=> $berkas,
 				'disposisi' => $disposisi,

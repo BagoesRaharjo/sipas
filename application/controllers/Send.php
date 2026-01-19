@@ -42,7 +42,7 @@ class Send extends CI_Controller {
 			'title' => "E-Arsip",
 			'send' => $send,
 			'disposisi' => $this->Mod_master->get_disposisi(),
-			'pengguna' => $this->Mod_master->get_pengguna(),
+			'pengguna' => $this->Mod_master->get_kontak_eksternal(),
 			'tujuan_sekolah' => $this->Mod_master->get_users(),
 			'tujuan_external' => $this->Mod_master->get_pengguna()
 		);

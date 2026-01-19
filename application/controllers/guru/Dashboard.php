@@ -14,10 +14,11 @@ class Dashboard extends CI_Controller {
 
 	public function index()
 	{
+		$username = $this->session->userdata('username');
 		$data = array(
 			'title' => "E-Arsip",
-			'inbox' => $this->Mod_surat->count_inbox(),
-			'send' => $this->Mod_surat->count_send(),
+			'inbox' => $this->Mod_surat->count_inbox_guru($username),
+			'send' => $this->Mod_surat->count_send_guru($username),
 			'ijazah' => $this->Mod_ijazah->count_ijazah(),
 			'soal' => $this->Mod_soal->count_soal(),
 			'nilai' => $this->Mod_nilai->count_nilai(),

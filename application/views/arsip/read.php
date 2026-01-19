@@ -51,7 +51,7 @@
 											?>
 										</td>
 										<td width="20%" align="center">
-											<a href="<?php echo base_url($row->file_path.''. $row->file_name) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
+											<a href="<?php echo base_url($row->file_path.''. $row->file_name) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
 											<a title="show" href="#pdfModal<?php $key?>" data-toggle="modal" class="btn btn-sm btn-warning"><i class="fas fa-file-alt "></i></a>
 											<a href="<?php echo base_url('Arsip/detail/'. $row->id) ?>" title="Update">
 												<button class="btn btn-flat btn-sm btn-primary"><i class="fas fa-eye"></i></button>

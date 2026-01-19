@@ -13,6 +13,12 @@ class Mod_helper extends CI_Model {
 		return $pelajaran->result();
 	}
 
+	public function get_disposisi(){
+		$disposisi = $this->db->order_by('disposisi', 'ASC');
+		$disposisi = $this->db->get('tb_disposisi');
+		return $disposisi->result();
+	}
+
 }
 
 /* End of file Mod_helper.php */

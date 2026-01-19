@@ -26,10 +26,13 @@
             <?php }?>
 
             <?php if($this->session->userdata('level') == "Admin"){ ?>
-                <li class="<?= ($this->uri->segment(1) == 'Dashboard' || $this->uri->segment(1) == '') ? 'active' : '' ?>"><a href="<?php echo base_url('Dashboard') ?>"><i class="fas fa-home"></i> <span>Beranda</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Dashboard' || $this->uri->segment(1) == 'admin' || $this->uri->segment(1) == '') ? 'active' : '' ?>"><a href="<?php echo base_url('admin/Dashboard') ?>"><i class="fas fa-home"></i> <span>Beranda</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Inbox') ? 'active' : '' ?>"><a href="<?php echo base_url('Inbox') ?>"><i class="fas fa-envelope "></i> <span>Arsip Surat Masuk</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Send') ? 'active' : '' ?>"><a href="<?php echo base_url('Send') ?>"><i class="fas fa-envelope-open"></i> <span>Arsip Surat Keluar</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Arsip') ? 'active' : '' ?>"><a href="<?php echo base_url('Arsip') ?>"><i class="fas fa-archive "></i> <span>Log Arsip File</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Ijazah') ? 'active' : '' ?>"><a href="<?php echo base_url('Ijazah') ?>"><i class="fas fa-certificate "></i> <span>Arsip Ijazah & SKHUN</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Nilai') ? 'active' : '' ?>"><a href="<?php echo base_url('Nilai') ?>"><i class="fas fa-clipboard-list "></i> <span>Arsip Nilai Siswa</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Soal') ? 'active' : '' ?>"><a href="<?php echo base_url('Soal') ?>"><i class="fas fa-file-alt"></i> <span>Bank Soal</span></a></li>
                 
                 <li class="treeview <?= ($this->uri->segment(1) == 'Master' && ($this->uri->segment(2) == 'users' || $this->uri->segment(2) == 'pengguna')) ? 'active' : '' ?>">
                     <a href=""><i class="fas fa-users"></i> <span>Data Users</span>
@@ -45,9 +48,10 @@
             <?php } ?>
 
             <?php if($this->session->userdata('level') == "Guru"){ ?>
-                <li class="<?= ($this->uri->segment(1) == 'Dashboard' || $this->uri->segment(1) == '') ? 'active' : '' ?>"><a href="<?php echo base_url('Dashboard') ?>"><i class="fas fa-home"></i> <span>Beranda</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Dashboard' || $this->uri->segment(1) == 'guru' || $this->uri->segment(1) == '') ? 'active' : '' ?>"><a href="<?php echo base_url('guru/Dashboard') ?>"><i class="fas fa-home"></i> <span>Beranda</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Inbox') ? 'active' : '' ?>"><a href="<?php echo base_url('Inbox') ?>"><i class="fas fa-envelope "></i> <span>Arsip Surat Masuk</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Send') ? 'active' : '' ?>"><a href="<?php echo base_url('Send') ?>"><i class="fas fa-envelope-open"></i> <span>Arsip Surat Keluar</span></a></li>
+                <li class="<?= ($this->uri->segment(1) == 'Ijazah') ? 'active' : '' ?>"><a href="<?php echo base_url('Ijazah') ?>"><i class="fas fa-certificate "></i> <span>Arsip Ijazah & SKHUN</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Nilai') ? 'active' : '' ?>"><a href="<?php echo base_url('Nilai') ?>"><i class="fas fa-clipboard-list "></i> <span>Arsip Nilai Siswa</span></a></li>
                 <li class="<?= ($this->uri->segment(1) == 'Soal') ? 'active' : '' ?>"><a href="<?php echo base_url('Soal') ?>"><i class="fas fa-file-alt"></i> <span>Arsip Soal</span></a></li>
             <?php } ?>
@@ -90,8 +94,8 @@
 				</ul>
 			</li>
 -->
-<!-- Modal Tambah Surat Masuk -->
-<form action="<?php echo base_url('Inbox/add') ?>" method="post" enctype="multipart/form-data" class="form-horizontal">
+<!-- Modal Tulis Surat Keluar -->
+<form action="<?php echo base_url('Send/add') ?>" method="post" enctype="multipart/form-data" class="form-horizontal">
 
 <div class="modal fade" id="modal-surat" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
@@ -104,7 +108,7 @@
       </div>
       <div class="modal-body">
         	<div class="form-group">
-        		<label for="tanggal" class="control-label col-md-3">Tanggal Masuk :</label>
+        		<label for="tanggal" class="control-label col-md-3">Tanggal Surat :</label>
         		<div class="col-md-9">
         			<input type="text" class="form-control tanggal" name="tanggal" id="tanggal" placeholder="Tanggal" autocomplete="off" required>
         		</div>
@@ -122,9 +126,9 @@
         		</div>
         	</div>
 			<div class="form-group">
-				<label for="pengirim" class="control-label col-md-3">Tujuan :</label>
+				<label for="tertuju" class="control-label col-md-3">Tujuan :</label>
 				<div class="col-md-9">
-					<select name="tujuan" id="tujuan" class="form-control" required>
+					<select name="tertuju" id="tertuju" class="form-control" required>
 						<option value="">-- Belum Ditentukan --</option>
 						<?php if($this->session->userdata('level') == "Murid" or $this->session->userdata('level') == "Alumni"  or $this->session->userdata('level') == "Wali Murid"){ ?>
 							<option value="Guru">Semua Guru</option>
@@ -144,7 +148,7 @@
 									<option value="<?php echo $row->username ?>"><?php echo $row->full_name ?> | <?php echo $row->level ?></option>
 							<?php } ?>
 							<?php foreach ($tujuan_external as $key => $row) {?>
-									<option value="<?php echo $row->username ?>"><?php echo $row->full_name ?> | <?php echo $row->level ?></option>
+									<option value="<?php echo $row->nama ?>"><?php echo $row->nama ?> (<?php echo $row->instansi ?>)</option>
 							<?php } ?>
 						<?php } elseif($this->session->userdata('level') == "Komite") { ?>
 							<option value="Guru">Semua Guru</option>
@@ -157,14 +161,14 @@
 							<option value="Wali Murid">Semua Wali Murid</option>
 							<option value="Murid">Semua Murid</option>
 							<?php foreach ($tujuan_external as $key => $row) {?>
-									<option value="<?php echo $row->username ?>"><?php echo $row->full_name ?> | <?php echo $row->level ?></option>
+									<option value="<?php echo $row->nama ?>"><?php echo $row->nama ?> (<?php echo $row->instansi ?>)</option>
 							<?php } ?>
 						<?php } else { ?>
 							<option value="Alumni">Semua Alumni</option>
 							<option value="Wali Murid">Semua Wali Murid</option>
 							<option value="Murid">Semua Murid</option>
 							<?php foreach ($tujuan_external as $key => $row) {?>
-									<option value="<?php echo $row->username ?>"><?php echo $row->full_name ?> | <?php echo $row->level ?></option>
+									<option value="<?php echo $row->nama ?>"><?php echo $row->nama ?> (<?php echo $row->instansi ?>)</option>
 							<?php } ?>
 						<?php } ?>
 					</select>
@@ -203,7 +207,9 @@
         	</div>
       </div>
       <div class="modal-footer">
-        <button type="submit" name="submit" class="btn btn-flat btn-primary"><i class="fas fa-save"></i> SIMPAN</button>
+        <input type="hidden" name="is_approved" value="1">
+        <input type="hidden" name="alamat" value="">
+        <button type="submit" name="submit" class="btn btn-flat btn-primary"><i class="fas fa-save"></i> KIRIM</button>
       </div>
     </div>
   </div>

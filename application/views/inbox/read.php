@@ -44,7 +44,7 @@
                                         <td><?php echo $row->perihal ?></td>
 										<td><?php echo $row->pengirim ?></td>
 										<?php if($this->session->userdata('level') != "Komite") { ?>
-										<td><?php echo $row->tujuan ?></td>
+										<td><?php echo $row->tertuju ?></td>
 										<?php } else { ?>
 										<td><?php echo $row->tertuju ?></td>
 										<?php } ?>
@@ -61,7 +61,7 @@
 											?>
 										</td>
 										<td width="20%" align="center">
-											<a href="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
+											<a href="<?php echo base_url('./media/suratkeluar/'. $row->berkas) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
 											<a title="show" href="#pdfModal<?php $key?>" data-toggle="modal" class="btn btn-sm btn-warning"><i class="fas fa-file-alt "></i></a>
 											<?php if($this->session->userdata('level') != "Murid" OR $this->session->userdata('level') != "Komite" OR $this->session->userdata('level') != "Alumni" OR $this->session->userdata('level') != "Wali Murid"){ ?>
 											<a href="<?php echo base_url('Inbox/detail/'. $row->id) ?>" title="Update">
@@ -89,7 +89,7 @@
 													</button>
 												</div>
 												<div class="modal-body" style="height: 450px;">
-													<embed type="application/pdf" src="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>"width="100%" height="100%"></embed>
+													<embed type="application/pdf" src="<?php echo base_url('./media/suratkeluar/'. $row->berkas) ?>"width="100%" height="100%"></embed>
 													<!-- <object data="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>" width="100%"></object> -->
 													<!-- <iframe src="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>" frameborder="no" width="100%"></iframe> -->
 												</div>

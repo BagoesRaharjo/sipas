@@ -64,9 +64,9 @@
 										<?php } ?>
 										<td width="20%" align="center">
 											<?php if($this->session->userdata('level') == "Komite" OR $this->session->userdata('level') == "Murid") { ?>
-												<a href="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
+												<a href="<?php echo base_url('./media/suratmasuk/'. $row->berkas) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
 											<?php } else { ?>
-												<a href="<?php echo base_url('./media/suratkeluar/'. $row->berkas) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
+												<a href="<?php echo base_url('./media/suratkeluar/'. $row->berkas) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
 											<?php } ?>
 											<a title="show" href="#pdfModal<?php $key?>" data-toggle="modal" class="btn btn-sm btn-warning"><i class="fas fa-file-alt "></i></a>
 											<?php if($this->session->userdata('level') == "Admin"){ ?>
@@ -204,7 +204,7 @@
         	<div class="form-group">
         		<label for="berkas" class="control-label col-md-3">Upload Scan Surat :</label>
         		<div class="col-md-9">
-        			<input type="file" class="form-control" name="berkas" id="berkas" required>
+        			<input type="file" accept=".pdf" class="form-control" name="berkas" id="berkas" required>
         		</div>
         	</div>
       </div>

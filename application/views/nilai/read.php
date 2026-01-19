@@ -17,6 +17,7 @@
 							<thead>
 								<tr>
 									<th>No</th>
+									<th>Jurusan</th>
 									<th>Kelas</th>
 									<th>Semester</th>
                                     <th>TA</th>
@@ -28,12 +29,13 @@
 								<?php $no=1; foreach ($nilai as $key=>$row){ ?>
 									<tr>
 										<td><?php echo $no++ ?></td>
+										<td><?php echo $row->jurusan ?></td>
 										<td><?php echo $row->kelas ?></td>
 										<td><?php echo $row->semester ?></td>
                                         <td><?php echo $row->tahun_ajaran ?></td>
 										<td><?php echo $row->guru ?></td>
 										<td align="center">
-											<a href="<?php echo base_url('./media/nilai/'. $row->berkas) ?>" title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
+											<a href="<?php echo base_url('./media/nilai/'. $row->berkas) ?>" download title="Download" class="btn btn-sm btn-warning"><i class="fas fa-cloud-download-alt "></i></a>
 
 											<a href="<?php echo base_url('nilai/update/'. $row->id) ?>" title="Update">
 												<button class="btn btn-flat btn-sm btn-success"><i class="fas fa-edit"></i></button>
@@ -64,12 +66,24 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel"><i class="fas fa-envelope-open"></i> Tambah Surat Keluar</h5>
+        <h5 class="modal-title" id="exampleModalLabel"><i class="fas fa-clipboard-list"></i> Tambah Nilai Siswa</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
+        	<div class="form-group">
+        		<label for="jurusan" class="control-label col-md-3">Jurusan :</label>
+        		<div class="col-md-9">
+        			<select name="jurusan" id="jurusan" class="form-control" required>
+                        <option value="">-- Pilih Jurusan --</option>
+                        <option value="IPA">IPA (Ilmu Pengetahuan Alam)</option>
+                        <option value="IPS">IPS (Ilmu Pengetahuan Sosial)</option>
+                        <option value="Bahasa">Bahasa</option>
+                        <option value="Umum">Umum</option>
+                    </select>
+        		</div>
+        	</div>
         	<div class="form-group">
         		<label for="kelas" class="control-label col-md-3">Kelas :</label>
         		<div class="col-md-4">

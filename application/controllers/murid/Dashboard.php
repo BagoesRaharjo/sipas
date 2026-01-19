@@ -17,6 +17,7 @@ class Dashboard extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'inbox' => $this->Mod_surat->count_inbox(),
+			'send' => $this->Mod_surat->count_send(),
 			'disposisi' => $this->Mod_master->get_disposisi(),
 			'tujuan_sekolah' => $this->Mod_master->get_users(),
 			'tujuan_external' => $this->Mod_master->get_pengguna()

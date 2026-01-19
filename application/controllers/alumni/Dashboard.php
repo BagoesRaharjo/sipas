@@ -17,8 +17,8 @@ class Dashboard extends CI_Controller {
 		$username = $this->session->userdata('username');
 		$data = array(
 			'title' => "E-Arsip",
-			'send' => $this->Mod_surat->count_inbox_alumni($username),
-			'inbox' => $this->Mod_surat->count_send_alumni($username),
+			'inbox' => $this->Mod_surat->count_inbox_alumni($username),
+			'send' => $this->Mod_surat->count_send_alumni($username),
 			'disposisi' => $this->Mod_master->get_disposisi(),
 			'tujuan_sekolah' => $this->Mod_master->get_users(),
 			'tujuan_external' => $this->Mod_master->get_pengguna()

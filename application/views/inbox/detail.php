@@ -7,8 +7,8 @@
 						<div class="box-header bg-yellow"><i class="fas fa-file-archive"></i> Detail Surat Masuk</div>
 						<div class="box-body">
 							<div class="col-md-12 text-center">
-								<a href="<?php echo base_url('./media/suratmasuk/'.$view['berkas']) ?>" title="File Surat Masuk">
-									<h1 style="font-size: 100px;"><i class="fas fa-file-pdf"></i></h1>
+								<a href="<?php echo base_url('media/suratkeluar/'.$view['berkas']) ?>" title="File Surat">
+									<h1 style="font-size: 100px;"><i class="fa fa-file-pdf"></i></h1>
 								</a>
 								<h4><?php echo $view['nomor'] ?></h4>
 							</div>

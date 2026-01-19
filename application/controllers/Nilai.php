@@ -5,7 +5,7 @@ class Nilai extends CI_Controller {
 
 	function __construct(){
 		parent::__construct();
-		$this->load->model(['Mod_nilai','Mod_helper']);
+		$this->load->model(['Mod_nilai','Mod_helper','Mod_master']);
 	}
 
 	public function index()
@@ -13,6 +13,7 @@ class Nilai extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'nilai' => $this->Mod_nilai->read(),
+			'disposisi' => $this->Mod_master->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -28,6 +29,7 @@ class Nilai extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'detail' => $this->Mod_nilai->detail($id)->row_array(),
+			'disposisi' => $this->Mod_master->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -40,6 +42,7 @@ class Nilai extends CI_Controller {
 	public function add()
 	{
 		if(isset($_POST['submit'])){
+			$jurusan		= $this->input->post('jurusan');
 			$kelas		 	= $this->input->post('kelas');
 			$kode 			= $this->input->post('kode');
 			$semester 		= $this->input->post('semester');
@@ -64,6 +67,7 @@ class Nilai extends CI_Controller {
 			}
 
 			$data = array(
+				'jurusan' 		=>  $jurusan,
 				'kelas' 		=> $kelas,
 				'kode' 			=> $kode,
 				'semester' 		=> $semester,
@@ -81,6 +85,7 @@ class Nilai extends CI_Controller {
 	{
 		if(isset($_POST['submit'])){
 			$id 			= $this->input->post('id');
+			$jurusan		= $this->input->post('jurusan');
 			$kelas		 	= $this->input->post('kelas');
 			$kode 			= $this->input->post('kode');
 			$semester 		= $this->input->post('semester');
@@ -90,6 +95,7 @@ class Nilai extends CI_Controller {
 
 			$data = array(
 				'id' 			=> $id,
+				'jurusan' 		=> $jurusan,
 				'kelas' 		=> $kelas,
 				'kode' 			=> $kode,
 				'semester' 		=> $semester,

@@ -15,6 +15,11 @@ class Mod_master extends CI_Model {
 	public function add_pengguna($data){
 		$this->db->insert('pengguna', $data);
 		return true;
+	}
+
+	public function add_kontak_eksternal($data){
+		$this->db->insert('tb_kontak_eksternal', $data);
+		return true;
 	}	
 	
 	public function get_mapel(){
@@ -63,6 +68,7 @@ class Mod_master extends CI_Model {
 		return $this->db->delete('users', array('id' => $id));
 	}
 	
+	
 	public function get_pengguna(){
 		$pengguna = $this->db->order_by('id', 'DESC');
 		$pengguna = $this->db->get('pengguna');
@@ -71,6 +77,12 @@ class Mod_master extends CI_Model {
 
 	public function delete_pengguna($id){
 		return $this->db->delete('pengguna', array('id' => $id));
+	}
+
+	public function get_kontak_eksternal(){
+		$kontak = $this->db->order_by('id', 'DESC');
+		$kontak = $this->db->get('tb_kontak_eksternal');
+		return $kontak->result();
 	}
 }
 

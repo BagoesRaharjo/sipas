@@ -13,6 +13,7 @@ class Ijazah extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'ijazah' => $this->Mod_ijazah->read(),
+			'disposisi' => $this->Mod_helper->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -28,6 +29,7 @@ class Ijazah extends CI_Controller {
 		$data = array(
 			'title' => "E-Arsip",
 			'detail' => $this->Mod_ijazah->detail($id)->row_array(),
+			'disposisi' => $this->Mod_helper->get_disposisi(),
 		);
 
 		$this->load->view('tmp_site/index', $data);
@@ -61,6 +63,7 @@ class Ijazah extends CI_Controller {
 			$no_un 			= $this->input->post('no_un');
 			$no_ijazah 		= $this->input->post('no_ijazah');
 			$tahun_lulus	= $this->input->post('tahun_lulus');
+			$disposisi		= $this->input->post('disposisi');
 			$berkas 		= $_FILES['berkas']['name'];
 			$berkas2 		= $_FILES['berkas2']['name'];
 
@@ -101,7 +104,8 @@ class Ijazah extends CI_Controller {
 				'no_ijazah'	 	=> $no_ijazah,
 				'tahun_lulus' 	=> $tahun_lulus,
 				'berkas'		=> $new_name,
-				'skhun'			=> $new_name2
+				'skhun'			=> $new_name2,
+				'disposisi'		=> $disposisi
 			);
 
 			$data_arsip = array(
@@ -145,6 +149,7 @@ class Ijazah extends CI_Controller {
 			$no_un 			= $this->input->post('no_un');
 			$no_ijazah 		= $this->input->post('no_ijazah');
 			$tahun_lulus	= $this->input->post('tahun_lulus');
+			$disposisi		= $this->input->post('disposisi');
 			$berkas 		= $this->input->post('berkas');
 			$berkas2 		= $this->input->post('berkas2');
 
@@ -157,7 +162,8 @@ class Ijazah extends CI_Controller {
 				'no_ijazah'	 	=> $no_ijazah,
 				'tahun_lulus' 	=> $tahun_lulus,
 				'berkas'		=> $berkas,
-				'skhun'			=> $berkas2
+				'skhun'			=> $berkas2,
+				'disposisi'		=> $disposisi
 			);
 			$this->db->where('id', $id);
 			$this->Mod_ijazah->update($data);

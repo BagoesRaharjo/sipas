@@ -54,7 +54,7 @@ class Master extends CI_Controller {
 	{
 		$data = array(
 			'title' => "E-Arsip",
-			'pengguna' => $this->Mod_master->get_pengguna(),
+			'pengguna' => $this->Mod_master->get_pengguna(),  // Tetap gunakan get_pengguna() untuk menu lama
 		);
 
 		$this->load->view('tmp_site/index', $data);
